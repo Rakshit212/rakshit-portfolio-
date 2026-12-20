@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Kanit', sans-serif;
+    background-color: #0c0c0c;
+    color: #d7e2ea;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0c0c0c;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    background-color: #0c0c0c;
+    color: #d7e2ea;
+    overflow-x: clip;
+  }
+}
+
+/* Ambient subtle grain overlay */
+.noise-overlay {
+  background-image: radial-gradient(rgba(215, 226, 234, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Marquee animation for editorial ticker */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111218"/>
+      <stop offset="100%" stop-color="#0B0B0F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="65%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0B0F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="24" fill="url(#bg)"/>
+  <rect width="800" height="520" rx="24" fill="url(#glow)"/>
+  <g stroke="#D7E2EA" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 104H800M0 208H800M0 312H800M0 416H800"/>
+    <path d="M160 0V520M320 0V520M480 0V520M640 0V520"/>
+  </g>
+  <!-- Header -->
+  <rect x="36" y="32" width="728" height="44" rx="12" fill="#161821" stroke="#D7E2EA" stroke-opacity="0.08"/>
+  <circle cx="58" cy="54" r="5" fill="#38BDF8"/>
+  <text x="76" y="58" fill="#D7E2EA" font-family="sans-serif" font-size="13" font-weight="600" letter-spacing="2">RAG // AI TEACHING ASSISTANT PIPELINE</text>
+  <rect x="636" y="42" width="110" height="24" rx="12" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="691" y="58" text-anchor="middle" fill="#7DD3FC" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="1">CONTEXTUAL QA</text>
+
+  <!-- Left: Lecture Content -->
+  <rect x="44" y="114" width="204" height="270" rx="16" fill="#14161F" stroke="#D7E2EA" stroke-opacity="0.12"/>
+  <text x="64" y="144" fill="#929AA5" font-family="sans-serif" font-size="10" letter-spacing="1.5">01 / LECTURE CORPUS</text>
+  <rect x="64" y="164" width="164" height="44" rx="10" fill="#1B1F2E" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <rect x="78" y="178" width="90" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.7"/>
+  <rect x="78" y="191" width="130" height="5" rx="2.5" fill="#929AA5" fill-opacity="0.5"/>
+  <rect x="64" y="220" width="164" height="44" rx="10" fill="#1B1F2E" stroke="#A78BFA" stroke-opacity="0.28"/>
+  <rect x="78" y="234" width="110" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.7"/>
+  <rect x="78" y="247" width="120" height="5" rx="2.5" fill="#929AA5" fill-opacity="0.5"/>
+  <rect x="64" y="276" width="164" height="44" rx="10" fill="#1B1F2E" stroke="#D7E2EA" stroke-opacity="0.12"/>
+  <rect x="78" y="290" width="80" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.6"/>
+  <rect x="78" y="303" width="128" height="5" rx="2.5" fill="#929AA5" fill-opacity="0.4"/>
+  <text x="64" y="356" fill="#7DD3FC" font-family="sans-serif" font-size="12" font-weight="600">Searchable Chunks</text>
+
+  <!-- Connector 1 -->
+  <path d="M248 249H298" stroke="url(#grad)" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="298" cy="249" r="4" fill="#A78BFA"/>
+
+  <!-- Middle: Retrieval Engine -->
+  <rect x="298" y="138" width="194" height="222" rx="16" fill="#161824" stroke="url(#grad)" stroke-width="1.6"/>
+  <text x="395" y="168" text-anchor="middle" fill="#929AA5" font-family="sans-serif" font-size="10" letter-spacing="1.5">02 / SEMANTIC RETRIEVAL</text>
+  <circle cx="395" cy="238" r="42" fill="#1E2033" stroke="#A78BFA" stroke-opacity="0.5"/>
+  <circle cx="382" cy="226" r="5" fill="#38BDF8"/>
+  <circle cx="408" cy="232" r="5" fill="#A78BFA"/>
+  <circle cx="390" cy="252" r="5" fill="#C4B5FD"/>
+  <path d="M382 226 L408 232 L390 252 Z" stroke="#D7E2EA" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="395" y="306" text-anchor="middle" fill="#D7E2EA" font-family="sans-serif" font-size="13" font-weight="600">Top-K Context Match</text>
+  <text x="395" y="328" text-anchor="middle" fill="#929AA5" font-family="sans-serif" font-size="11">NLP Embeddings &amp; Ranking</text>
+
+  <!-- Connector 2 -->
+  <path d="M492 249H542" stroke="url(#grad)" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="542" cy="249" r="4" fill="#38BDF8"/>
+
+  <!-- Right: Student Q&A -->
+  <rect x="542" y="114" width="214" height="270" rx="16" fill="#14161F" stroke="#D7E2EA" stroke-opacity="0.12"/>
+  <text x="562" y="144" fill="#929AA5" font-family="sans-serif" font-size="10" letter-spacing="1.5">03 / INTERACTIVE ANSWER</text>
+  <rect x="562" y="164" width="174" height="52" rx="12" fill="#212437"/>
+  <text x="576" y="185" fill="#929AA5" font-size="10" font-family="sans-serif">STUDENT QUERY</text>
+  <rect x="576" y="196" width="136" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.8"/>
+  <rect x="562" y="232" width="174" height="122" rx="12" fill="#191D2D" stroke="#A78BFA" stroke-opacity="0.4"/>
+  <text x="576" y="254" fill="#C4B5FD" font-size="10" font-family="sans-serif" font-weight="600">CONTEXT-AWARE RESPONSE</text>
+  <rect x="576" y="270" width="144" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.7"/>
+  <rect x="576" y="284" width="130" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.5"/>
+  <rect x="576" y="298" width="140" height="6" rx="3" fill="#D7E2EA" fill-opacity="0.5"/>
+  <rect x="576" y="320" width="90" height="18" rx="9" fill="#8B5CF6" fill-opacity="0.25"/>
+  <text x="621" y="333" text-anchor="middle" fill="#D7E2EA" font-size="9" font-family="sans-serif">GROUNDED IN NOTES</text>
+
+  <!-- Bottom Bar -->
+  <rect x="36" y="424" width="728" height="60" rx="14" fill="#14161F" stroke="#D7E2EA" stroke-opacity="0.08"/>
+  <text x="60" y="450" fill="#929AA5" font-family="sans-serif" font-size="10" letter-spacing="1.5">WORKFLOW</text>
+  <text x="60" y="468" fill="#D7E2EA" font-family="sans-serif" font-size="13" font-weight="600">Lecture-to-Study Assistant</text>
+  <text x="325" y="450" fill="#929AA5" font-family="sans-serif" font-size="10" letter-spacing="1.5">TECHNIQUE</text>
+  <text x="325" y="468" fill="#C4B5FD" font-family="sans-serif" font-size="13" font-weight="600">Retrieval-Augmented Generation</text>
+  <text x="585" y="450" fill="#929AA5" font-family="sans-serif" font-size="10" letter-spacing="1.5">DOMAIN</text>
+  <text x="585" y="468" fill="#7DD3FC" font-family="sans-serif" font-size="13" font-weight="600">AI &amp; NLP Education</text>
+</svg>
