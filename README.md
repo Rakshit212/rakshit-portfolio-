@@ -1,22 +1,24 @@
 # Rakshit Peshne — Developer Portfolio
 
-Personal developer portfolio for **Rakshit Peshne** (Python Developer | AI/ML & Data Science Enthusiast), built with React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lucide React.
+Personal developer portfolio for **Rakshit Peshne** (`Python Developer | AI/ML Enthusiast`), built with React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lucide React.
 
 ## Tech Stack
 
 - **Framework:** React 18 + TypeScript
 - **Build Tool:** Vite 6
 - **Styling:** Tailwind CSS + Kanit Google Font (weights 300–900)
-- **Animations:** Framer Motion (with `prefers-reduced-motion` support)
+- **Motion & Interactions:** Framer Motion (character reveal, magnetic buttons, 3D tilt cards, sticky scaling project stack, scroll parallax, spring progress bar, desktop custom cursor, `prefers-reduced-motion` support)
 - **Icons:** Lucide React
 
 ## Project Structure
 
 ```text
 ├── public/
+│   ├── Rakshit_Peshne_Resume.pdf
 │   ├── favicon.svg
 │   └── images/
 │       ├── profile.webp
+│       ├── rakshit-professional.webp
 │       ├── project-fedmed.svg
 │       ├── project-ml-sandbox.svg
 │       └── project-rag.svg
@@ -27,13 +29,15 @@ Personal developer portfolio for **Rakshit Peshne** (Python Developer | AI/ML & 
 │   │   ├── About.tsx
 │   │   ├── Certifications.tsx
 │   │   ├── Contact.tsx
+│   │   ├── CustomCursor.tsx
 │   │   ├── Education.tsx
 │   │   ├── FadeIn.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Hero.tsx
+│   │   ├── Interests.tsx
+│   │   ├── MotionPrimitives.tsx
 │   │   ├── Navbar.tsx
 │   │   ├── Projects.tsx
-│   │   ├── Services.tsx
 │   │   └── Skills.tsx
 │   ├── data/
 │   │   └── portfolio.ts
@@ -64,23 +68,6 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-## Deploying to Vercel & Connecting GitHub
+## Deploying to Vercel & GitHub
 
-1. **Initialize and push to GitHub**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio commit"
-   git branch -M main
-   git remote add origin https://github.com/Rakshit212/<your-repo-name>.git
-   git push -u origin main
-   ```
-2. **Import into Vercel**
-   - Sign in at [vercel.com](https://vercel.com) with your GitHub account.
-   - Click **Add New... → Project** and select your GitHub repository.
-   - Vercel automatically detects **Vite** via `vercel.json`:
-     - Build Command: `npm run build`
-     - Output Directory: `dist`
-   - Click **Deploy**.
-3. **Automatic Updates**
-   - Every future `git push` to `main` triggers an automatic production rebuild on Vercel.
+Push updates to `origin/main` (`https://github.com/Rakshit212/rakshit-portfolio-.git`) and import the repository in [vercel.com](https://vercel.com) using the Vite preset (`npm run build`, output directory `dist`).

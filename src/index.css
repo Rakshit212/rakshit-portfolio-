@@ -6,33 +6,51 @@
   :root {
     color-scheme: dark;
     font-family: 'Kanit', sans-serif;
-    background-color: #0c0c0c;
-    color: #d7e2ea;
+    background-color: #090909;
+    color: #f5f5f5;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #0c0c0c;
-    scroll-padding-top: 88px;
+    background-color: #090909;
+    scroll-padding-top: 84px;
   }
 
   body {
-    background-color: #0c0c0c;
-    color: #d7e2ea;
+    background-color: #090909;
+    color: #f5f5f5;
     overflow-x: clip;
   }
 }
 
-/* Ambient subtle grain overlay */
-.noise-overlay {
-  background-image: radial-gradient(rgba(215, 226, 234, 0.06) 1px, transparent 0);
-  background-size: 28px 28px;
+/* Editorial dot matrix texture */
+.studio-grid {
+  background-image: radial-gradient(rgba(245, 245, 245, 0.055) 1px, transparent 0);
+  background-size: 32px 32px;
 }
 
-/* Marquee animation for editorial ticker */
+/* Custom scrollbar for dark studio canvas */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23232b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -42,13 +60,13 @@
   }
 }
 
-.ticker-track {
+.marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
-.ticker-track:hover {
+.marquee-track:hover {
   animation-play-state: paused;
 }
 
@@ -57,7 +75,7 @@
     scroll-behavior: auto;
   }
 
-  .ticker-track {
+  .marquee-track {
     animation: none;
   }
 }

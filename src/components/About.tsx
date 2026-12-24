@@ -1,112 +1,107 @@
-import { MapPin, ShieldCheck, Sparkles, Cpu, Code2 } from 'lucide-react';
+import { MapPin, Sparkles } from 'lucide-react';
 import FadeIn from './FadeIn';
+import { ScrollTextReveal } from './MotionPrimitives';
 import { ABOUT_CONTENT, PERSONAL_INFO } from '../data/portfolio';
-
-const HIGHLIGHT_ICONS = [ShieldCheck, Sparkles, Cpu, Code2];
 
 export default function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/[0.07] py-24 sm:py-32"
+      className="relative border-t border-white/[0.07] py-28 sm:py-36"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         <FadeIn>
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#929AA5]">
-            <span>01 / Introduction</span>
-            <span>Developer Profile</span>
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
+            <span>01 / Editorial Profile</span>
+            <span>About Me</span>
           </div>
         </FadeIn>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* Left Column: Heading & Thumbnail */}
-          <div>
-            <FadeIn>
-              <h2 className="text-5xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#D7E2EA] sm:text-6xl lg:text-7xl">
-                About{' '}
-                <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-                  Me
-                </span>
-              </h2>
-            </FadeIn>
+        <div className="mt-16 grid gap-14 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20">
+          {/* Left Editorial Column */}
+          <div className="flex flex-col justify-between gap-10">
+            <div>
+              <FadeIn>
+                <h2 className="text-5xl font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F5F5F5] sm:text-6xl lg:text-[4.75rem]">
+                  More Than{' '}
+                  <span className="bg-gradient-to-r from-violet-300 via-sky-300 to-[#F5F5F5] bg-clip-text text-transparent">
+                    Just Code.
+                  </span>
+                </h2>
+              </FadeIn>
 
-            <FadeIn delay={0.12}>
-              <div className="mt-8 inline-flex items-center gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] p-3.5 pr-6 backdrop-blur-md">
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-violet-400/35">
-                  <img
-                    src={PERSONAL_INFO.profileImage}
-                    alt={`${PERSONAL_INFO.name} thumbnail`}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[52%_20%]"
-                  />
+              <FadeIn delay={0.14}>
+                <div className="mt-10 flex items-center gap-5 rounded-3xl border border-white/[0.08] bg-[#101014] p-4 pr-6">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-violet-400/30 bg-[#090909]">
+                    <img
+                      src={PERSONAL_INFO.portraitImage}
+                      alt={`${PERSONAL_INFO.name} studio portrait`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-base font-bold uppercase tracking-[0.06em] text-[#F5F5F5]">
+                      {PERSONAL_INFO.name}
+                    </p>
+                    <p className="mt-0.5 text-xs uppercase tracking-[0.14em] text-violet-300">
+                      B.Tech CSE · 2023 – Present
+                    </p>
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#A0A0A0]">
+                      <MapPin className="h-3.5 w-3.5 text-sky-400" />
+                      <span>{PERSONAL_INFO.location}</span>
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.1em] text-[#D7E2EA]">
-                    {PERSONAL_INFO.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#929AA5]">
-                    {PERSONAL_INFO.title}
-                  </p>
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-sky-300">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {PERSONAL_INFO.location}
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
+              </FadeIn>
+            </div>
 
-            <FadeIn delay={0.18}>
-              <div className="mt-6 rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-500/[0.08] to-sky-500/[0.04] p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-300">
-                  Career Objective
+            <FadeIn delay={0.2}>
+              <div className="border-l-2 border-violet-400/60 pl-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">
+                  Current Goal
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#D7E2EA]">
-                  {PERSONAL_INFO.careerObjective}
+                <p className="mt-2 text-sm font-light leading-relaxed text-[#F5F5F5] sm:text-base">
+                  Seeking an entry-level Software Developer, Data Science, or
+                  AI/ML internship to build impactful real-world systems.
                 </p>
               </div>
             </FadeIn>
           </div>
 
-          {/* Right Column: Narrative & Highlights */}
-          <div className="flex flex-col justify-between gap-8">
-            <div className="space-y-5">
-              {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
-                <FadeIn key={index} delay={0.08 * (index + 1)}>
-                  <p
-                    className={
-                      index === 0
-                        ? 'text-xl font-normal leading-relaxed text-[#D7E2EA] sm:text-2xl'
-                        : 'text-base font-light leading-relaxed text-[#929AA5] sm:text-lg'
-                    }
-                  >
+          {/* Right Narrative Column */}
+          <div className="flex flex-col justify-between gap-10">
+            <div className="space-y-6">
+              <ScrollTextReveal>
+                <p className="text-2xl font-normal leading-[1.35] tracking-tight text-[#F5F5F5] sm:text-3xl lg:text-[2rem]">
+                  {ABOUT_CONTENT.lead}
+                </p>
+              </ScrollTextReveal>
+
+              {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
+                <ScrollTextReveal key={idx} delay={0.08 * (idx + 1)}>
+                  <p className="text-base font-light leading-relaxed text-[#A0A0A0] sm:text-lg">
                     {paragraph}
                   </p>
-                </FadeIn>
+                </ScrollTextReveal>
               ))}
             </div>
 
-            <FadeIn delay={0.28}>
-              <div>
-                <p className="mb-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#929AA5]">
-                  Technical Interest Highlights
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {ABOUT_CONTENT.highlights.map((highlight, idx) => {
-                    const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
-                    return (
-                      <div
-                        key={highlight}
-                        className="group flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3.5 transition-all duration-300 hover:border-violet-400/35 hover:bg-white/[0.05]"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300 transition-colors group-hover:bg-violet-500/25">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <span className="text-sm font-medium text-[#D7E2EA]">
-                          {highlight}
-                        </span>
-                      </div>
-                    );
-                  })}
+            <FadeIn delay={0.24}>
+              <div className="border-t border-white/[0.08] pt-8">
+                <div className="mb-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A0A0A0]">
+                  <Sparkles className="h-3.5 w-3.5 text-violet-400" />
+                  <span>Focus Areas &amp; Interests</span>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  {ABOUT_CONTENT.highlights.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-white/[0.1] bg-[#111116] px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors duration-200 hover:border-violet-400/50 hover:bg-violet-500/10"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
             </FadeIn>

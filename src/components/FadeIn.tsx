@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { motion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
 interface FadeInProps {
   children: ReactNode;
@@ -13,21 +13,28 @@ export default function FadeIn({
   children,
   delay = 0,
   duration = 0.7,
-  y = 24,
+  y = 26,
   className = '',
 }: FadeInProps) {
-  const variants: Variants = {
-    hidden: { opacity: 0, y },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
+  const prefersReduced = useReducedMotion();
+
+  const variants: Variants = prefersReduced
+    ? {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.2 } },
+      }
+    : {
+        hidden: { opacity: 0, y },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration,
+            delay,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        },
+      };
 
   return (
     <motion.div
