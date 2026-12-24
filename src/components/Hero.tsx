@@ -1,204 +1,274 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, FileDown, ArrowDown } from 'lucide-react';
+import { useRef, type MouseEvent as ReactMouseEvent } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useReducedMotion,
+} from 'framer-motion';
+import { ArrowDownRight, FileDown, ArrowDown, Sparkles } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolio';
 import { CharacterReveal, MagneticButton } from './MotionPrimitives';
 
 export default function Hero() {
   const prefersReduced = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const parallaxX = useMotionValue(0);
+  const parallaxY = useMotionValue(0);
+
+  const smoothRotateX = useSpring(tiltX, { stiffness: 160, damping: 22 });
+  const smoothRotateY = useSpring(tiltY, { stiffness: 160, damping: 22 });
+  const smoothOffsetX = useSpring(parallaxX, { stiffness: 160, damping: 24 });
+  const smoothOffsetY = useSpring(parallaxY, { stiffness: 160, damping: 24 });
+
+  const handleStageMove = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    tiltX.set(-ny * 14);
+    tiltY.set(nx * 14);
+    parallaxX.set(nx * 18);
+    parallaxY.set(ny * 18);
+  };
+
+  const handleStageLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+    parallaxX.set(0);
+    parallaxY.set(0);
+  };
 
   return (
     <section
       id="home"
       className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28"
     >
-      {/* Subtle animated ambient studio lighting */}
-      <motion.div
-        aria-hidden="true"
-        animate={
-          prefersReduced
-            ? undefined
-            : {
-                scale: [1, 1.08, 1],
-                opacity: [0.16, 0.24, 0.16],
-              }
-        }
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -top-32 left-[12%] h-[520px] w-[520px] rounded-full bg-violet-600/20 blur-[150px]"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={
-          prefersReduced
-            ? undefined
-            : {
-                scale: [1, 1.1, 1],
-                opacity: [0.12, 0.18, 0.12],
-              }
-        }
-        transition={{
-          duration: 11,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: 1.5,
-        }}
-        className="pointer-events-none absolute right-[4%] top-[20%] h-[460px] w-[460px] rounded-full bg-sky-500/15 blur-[150px]"
-      />
-      <div
-        aria-hidden="true"
-        className="studio-grid pointer-events-none absolute inset-0 opacity-45"
-      />
-
-      {/* Main Hero Grid */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-5 py-8 sm:px-8 lg:px-14 lg:py-12">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.22fr_0.78fr] lg:gap-14">
-          {/* Left Content Column */}
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-5 py-6 sm:px-8 lg:px-14">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+          {/* Left Side: Typography, Role & Magnetic CTAs */}
           <div className="order-2 flex flex-col items-start lg:order-1">
             {/* Availability Indicator */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-2 backdrop-blur-md"
+              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-[#120E24]/70 px-4 py-2 backdrop-blur-xl"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#22d3ee]" />
               </span>
               <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#F5F5F5]">
                 {PERSONAL_INFO.availability}
               </span>
             </motion.div>
 
-            {/* Name & Role Eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.65,
-                delay: 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2"
-            >
-              <span className="text-lg font-extrabold uppercase tracking-[0.12em] text-[#F5F5F5] sm:text-xl">
-                {PERSONAL_INFO.heroGreeting}
-              </span>
-              <span className="hidden h-4 w-px bg-white/20 sm:inline-block" />
-              <span className="bg-gradient-to-r from-violet-300 via-sky-300 to-[#F5F5F5] bg-clip-text text-xs font-semibold uppercase tracking-[0.2em] text-transparent sm:text-sm">
-                {PERSONAL_INFO.heroSubtitle}
-              </span>
-            </motion.div>
-
-            {/* Character-by-character Display Heading */}
+            {/* Massive Animated Name Heading */}
             <CharacterReveal
-              text={PERSONAL_INFO.heroHeading}
-              delay={0.14}
-              stagger={0.016}
-              highlightWords={['INTELLIGENT', 'EXPERIENCES']}
-              highlightClassName="bg-gradient-to-r from-violet-300 via-sky-300 to-[#F5F5F5] bg-clip-text text-transparent"
-              className="font-kanit text-[clamp(2.85rem,6.4vw,6.15rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F5F5F5]"
+              text={PERSONAL_INFO.heroMainHeading}
+              delay={0.08}
+              stagger={0.022}
+              highlightWords={['RAKSHIT']}
+              highlightClassName="bg-gradient-to-r from-violet-300 via-cyan-300 to-white bg-clip-text text-transparent"
+              className="font-kanit text-[clamp(3.1rem,7.2vw,6.4rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#F5F5F5]"
             />
 
-            {/* Description */}
-            <motion.p
+            {/* Secondary Heading */}
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.7,
-                delay: 0.45,
+                delay: 0.28,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-7 max-w-xl text-base font-light leading-relaxed text-[#A0A0A0] sm:text-lg lg:text-xl"
+              className="mt-4 max-w-2xl text-xl font-bold uppercase leading-[1.08] tracking-tight text-slate-100 sm:text-3xl lg:text-[2.15rem]"
+            >
+              {PERSONAL_INFO.heroSecondaryHeading}
+            </motion.h2>
+
+            {/* Professional Subtitle */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.38,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300 sm:text-sm"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-violet-300" />
+              <span>{PERSONAL_INFO.heroSubtitle}</span>
+            </motion.div>
+
+            {/* Introduction */}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.46,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-5 max-w-xl text-base font-light leading-relaxed text-slate-300/85 sm:text-lg"
             >
               {PERSONAL_INFO.heroDescription}
             </motion.p>
 
-            {/* Magnetic CTA Buttons */}
+            {/* Two Interactive Magnetic Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.65,
-                delay: 0.58,
+                duration: 0.7,
+                delay: 0.56,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="mt-9 flex flex-wrap items-center gap-4"
             >
               <MagneticButton
                 href="#projects"
-                className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-gradient-to-r from-violet-500 via-indigo-500 to-sky-500 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_14px_40px_-10px_rgba(139,92,246,0.65)] transition-shadow duration-300 hover:shadow-[0_18px_46px_-8px_rgba(56,189,248,0.6)]"
+                className="group inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_14px_45px_-8px_rgba(34,211,238,0.5)] transition-shadow duration-300 hover:shadow-[0_18px_52px_-6px_rgba(139,92,246,0.7)]"
               >
-                <span>Explore My Work</span>
+                <span>EXPLORE MY WORK</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </MagneticButton>
 
               <MagneticButton
                 href={PERSONAL_INFO.resumeUrl}
                 download={PERSONAL_INFO.resumeFileName}
-                className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-white/[0.15] bg-white/[0.03] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] backdrop-blur-md transition-colors duration-300 hover:border-violet-400/50 hover:bg-white/[0.07]"
+                className="group inline-flex min-h-[54px] items-center gap-2.5 rounded-full border border-white/[0.16] bg-white/[0.04] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] backdrop-blur-xl transition-colors duration-300 hover:border-cyan-400/55 hover:bg-white/[0.09]"
               >
-                <FileDown className="h-4 w-4 text-violet-300 transition-transform duration-300 group-hover:translate-y-0.5" />
-                <span>Download Resume</span>
+                <FileDown className="h-4 w-4 text-cyan-300 transition-transform duration-300 group-hover:translate-y-0.5" />
+                <span>DOWNLOAD RESUME</span>
               </MagneticButton>
             </motion.div>
           </div>
 
-          {/* Right Portrait Column */}
+          {/* Right Side: Interactive 3D Floating Portrait Stage */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.93, y: 24 }}
+            ref={stageRef}
+            onMouseMove={handleStageMove}
+            onMouseLeave={handleStageLeave}
+            initial={{ opacity: 0, scale: 0.9, y: 28 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{
-              duration: 0.9,
-              delay: 0.22,
+              duration: 1,
+              delay: 0.18,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="order-1 flex justify-center lg:order-2 lg:justify-end"
+            className="perspective-1000 order-1 relative flex items-center justify-center py-6 lg:order-2"
           >
-            <motion.div
-              animate={prefersReduced ? undefined : { y: [0, -9, 0] }}
-              transition={{
-                duration: 6.5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[410px]"
+            {/* Glowing Animated Circular Orbital Rings Behind Portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
-              {/* Purple / Blue Ambient Studio Glow */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-5 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-violet-600/35 via-indigo-500/20 to-sky-400/30 opacity-85 blur-3xl"
-              />
+              <div className="animate-orbit-slow relative h-[320px] w-[320px] rounded-full border border-violet-400/30 shadow-[0_0_80px_-10px_rgba(139,92,246,0.45)] sm:h-[420px] sm:w-[420px]">
+                <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-cyan-300 shadow-[0_0_16px_#22d3ee]" />
+                <span className="absolute bottom-6 right-8 h-2.5 w-2.5 rounded-full bg-violet-400 shadow-[0_0_14px_#a78bfa]" />
+              </div>
 
-              {/* Rounded Rectangular Studio Portrait Container */}
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.14] bg-[#111116] p-2 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9)]">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.55rem] bg-[#0D0E13]">
+              <div className="animate-orbit-reverse absolute h-[260px] w-[260px] rounded-full border border-dashed border-cyan-400/25 sm:h-[345px] sm:w-[345px]">
+                <span className="absolute left-3 top-1/3 h-2 w-2 rounded-full bg-white shadow-[0_0_12px_#fff]" />
+              </div>
+
+              {/* Volumetric Rim Aura */}
+              <div className="absolute h-[290px] w-[290px] rounded-full bg-gradient-to-tr from-violet-600/35 via-indigo-500/20 to-cyan-400/35 blur-3xl sm:h-[380px] sm:w-[380px]" />
+            </div>
+
+            {/* Mouse-Responsive 3D Floating Portrait Frame */}
+            <motion.div
+              style={
+                prefersReduced
+                  ? undefined
+                  : {
+                      rotateX: smoothRotateX,
+                      rotateY: smoothRotateY,
+                      x: smoothOffsetX,
+                      y: smoothOffsetY,
+                    }
+              }
+              className="preserve-3d relative w-full max-w-[295px] sm:max-w-[355px] lg:max-w-[395px]"
+            >
+              <motion.div
+                animate={prefersReduced ? undefined : { y: [0, -10, 0] }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="relative rounded-[2.2rem] border border-white/[0.16] bg-gradient-to-b from-white/[0.1] to-white/[0.02] p-2 shadow-[0_36px_100px_-20px_rgba(0,0,0,0.92)] backdrop-blur-xl"
+              >
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] bg-[#0B0A14]">
                   <img
                     src={PERSONAL_INFO.portraitImage}
                     alt={`${PERSONAL_INFO.name} — ${PERSONAL_INFO.heroSubtitle}`}
                     loading="eager"
                     className="h-full w-full object-cover object-top"
                   />
-                  {/* Subtle edge vignette to melt into dark studio canvas */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909]/65 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090812]/65 via-transparent to-cyan-400/[0.04]"
                   />
                 </div>
-              </div>
+
+                {/* Floating 3D Glass Badges around the frame */}
+                <motion.div
+                  animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
+                  transition={{
+                    duration: 4.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay: 0.4,
+                  }}
+                  style={{ transform: 'translateZ(36px)' }}
+                  className="absolute -left-5 top-10 hidden rounded-2xl border border-cyan-400/30 bg-[#0D1022]/85 px-3.5 py-2 shadow-xl backdrop-blur-xl sm:block"
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                    Python · AI/ML
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  animate={prefersReduced ? undefined : { y: [0, 6, 0] }}
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay: 0.9,
+                  }}
+                  style={{ transform: 'translateZ(42px)' }}
+                  className="absolute -right-4 bottom-12 hidden rounded-2xl border border-violet-400/35 bg-[#120D28]/85 px-3.5 py-2 shadow-xl backdrop-blur-xl sm:block"
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-200">
+                    {PERSONAL_INFO.location}
+                  </p>
+                </motion.div>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom Scroll Cue + Editorial Strip */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 pt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A0A0A0] sm:px-8 lg:px-14">
+      {/* Bottom Scroll Indicator */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 pt-2 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400 sm:px-8 lg:px-14">
         <span>{PERSONAL_INFO.location}</span>
         <a
           href="#about"
-          className="group inline-flex items-center gap-2 text-[#F5F5F5] transition-colors hover:text-violet-300"
+          className="group inline-flex items-center gap-2 text-[#F5F5F5] transition-colors hover:text-cyan-300"
         >
-          <span>Scroll to explore</span>
-          <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+          <span>Scroll Down</span>
+          <motion.span
+            animate={prefersReduced ? undefined : { y: [0, 4, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ArrowDown className="h-3.5 w-3.5 text-cyan-300" />
+          </motion.span>
         </a>
       </div>
     </section>

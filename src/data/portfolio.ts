@@ -1,7 +1,15 @@
+export type SectionId =
+  | 'home'
+  | 'about'
+  | 'skills'
+  | 'projects'
+  | 'education'
+  | 'contact';
+
 export interface NavItem {
   label: string;
   href: string;
-  id: string;
+  id: SectionId;
 }
 
 export interface SkillCategory {
@@ -44,17 +52,77 @@ export interface InterestItem {
   description: string;
 }
 
+export interface SectionTheme {
+  bgFrom: string;
+  bgVia: string;
+  bgTo: string;
+  lightPrimary: string;
+  lightSecondary: string;
+  accentHex: string;
+}
+
+export const SECTION_THEMES: Record<SectionId, SectionTheme> = {
+  home: {
+    bgFrom: '#0B071B',
+    bgVia: '#120C2B',
+    bgTo: '#071428',
+    lightPrimary: '#8B5CF6',
+    lightSecondary: '#22D3EE',
+    accentHex: '#A78BFA',
+  },
+  about: {
+    bgFrom: '#080C22',
+    bgVia: '#120D30',
+    bgTo: '#090918',
+    lightPrimary: '#6366F1',
+    lightSecondary: '#A855F7',
+    accentHex: '#818CF8',
+  },
+  skills: {
+    bgFrom: '#0B0E14',
+    bgVia: '#0D1824',
+    bgTo: '#0A0D18',
+    lightPrimary: '#22D3EE',
+    lightSecondary: '#3B82F6',
+    accentHex: '#22D3EE',
+  },
+  projects: {
+    bgFrom: '#090B1E',
+    bgVia: '#101538',
+    bgTo: '#071226',
+    lightPrimary: '#3B82F6',
+    lightSecondary: '#8B5CF6',
+    accentHex: '#60A5FA',
+  },
+  education: {
+    bgFrom: '#0C0A1E',
+    bgVia: '#161033',
+    bgTo: '#0B0D1A',
+    lightPrimary: '#A78BFA',
+    lightSecondary: '#38BDF8',
+    accentHex: '#C4B5FD',
+  },
+  contact: {
+    bgFrom: '#110722',
+    bgVia: '#1A0B36',
+    bgTo: '#081326',
+    lightPrimary: '#A855F7',
+    lightSecondary: '#22D3EE',
+    accentHex: '#22D3EE',
+  },
+};
+
 export const PERSONAL_INFO = {
   name: 'Rakshit Peshne',
-  brand: 'RAKSHIT PESHNE',
+  logo: 'RP.',
   availability: 'OPEN TO INTERNSHIP OPPORTUNITIES',
-  heroGreeting: "HI, I'M RAKSHIT.",
-  heroHeading: 'BUILDING INTELLIGENT DIGITAL EXPERIENCES.',
-  heroSubtitle: 'PYTHON DEVELOPER | AI/ML ENTHUSIAST',
+  heroMainHeading: "HEY, I'M RAKSHIT.",
+  heroSecondaryHeading: 'I BUILD INTELLIGENT DIGITAL EXPERIENCES.',
+  heroSubtitle: 'PYTHON DEVELOPER | AI/ML | DATA SCIENCE',
   heroDescription:
-    'Passionate about building intelligent applications, solving real-world problems and transforming ideas into practical software solutions.',
-  location: 'Nagpur, Maharashtra, India',
-  shortLocation: 'Nagpur, India',
+    'Turning complex ideas into intelligent applications through Python, AI and modern technology.',
+  location: 'Nagpur, India',
+  fullLocation: 'Nagpur, Maharashtra, India',
   email: 'rakshitpeshne@gmail.com',
   phone: '+91 8261055634',
   phoneHref: 'tel:+918261055634',
@@ -62,30 +130,30 @@ export const PERSONAL_INFO = {
   github: 'https://github.com/Rakshit212',
   resumeUrl: '/Rakshit_Peshne_Resume.pdf',
   resumeFileName: 'Rakshit_Peshne_Resume.pdf',
-  portraitImage: '/images/rakshit-professional.webp',
-  fallbackPortraitImage: '/images/profile.webp',
+  portraitImage: '/images/rakshit-3d-portrait.webp',
 };
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'ABOUT', href: '#about', id: 'about' },
   { label: 'SKILLS', href: '#skills', id: 'skills' },
   { label: 'PROJECTS', href: '#projects', id: 'projects' },
+  { label: 'EDUCATION', href: '#education', id: 'education' },
   { label: 'CONTACT', href: '#contact', id: 'contact' },
 ];
 
 export const ABOUT_CONTENT = {
-  heading: 'MORE THAN JUST CODE.',
-  lead: 'Computer Science and Engineering undergraduate with hands-on experience in Python, machine learning, Generative AI and practical software development.',
+  heading: 'BEYOND THE CODE.',
+  lead: 'Computer Science and Engineering undergraduate with hands-on project experience in Python, machine learning, and Generative AI.',
   paragraphs: [
-    'Contributed to a privacy-preserving federated learning platform for medical imaging, and built a RAG-based teaching assistant alongside an interactive ML training platform.',
+    'Contributed to a privacy-preserving federated learning platform for medical imaging, and built a RAG-based teaching assistant and an interactive ML training platform.',
     'Strong in Python and problem-solving, with a focus on building practical, real-world technical solutions. Seeking an entry-level Software Developer, Data Science, or AI/ML internship.',
   ],
   highlights: [
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Data Science',
     'Python Development',
-    'Generative AI',
+    'Machine Learning',
+    'Generative AI & RAG',
+    'Data Science',
+    'Privacy-Preserving AI',
   ],
 };
 
@@ -93,37 +161,37 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: 'PROGRAMMING',
     code: '01',
-    subtitle: 'Core languages & relational querying',
+    subtitle: 'Core languages & querying',
     items: ['Python', 'C', 'SQL'],
   },
   {
     title: 'FRONTEND',
     code: '02',
-    subtitle: 'Component-driven interfaces',
+    subtitle: 'Interactive web UI',
     items: ['React'],
   },
   {
-    title: 'DATA SCIENCE',
+    title: 'LIBRARIES',
     code: '03',
-    subtitle: 'Numerical computing, visualization & ML',
+    subtitle: 'Numerical, ML & visual stack',
     items: ['NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn'],
   },
   {
     title: 'DATABASE',
     code: '04',
-    subtitle: 'Structured data storage & queries',
+    subtitle: 'Relational storage',
     items: ['MySQL'],
   },
   {
     title: 'TOOLS',
     code: '05',
-    subtitle: 'Version control & analytical tooling',
+    subtitle: 'Workflow & BI analytics',
     items: ['Git', 'GitHub', 'Power BI', 'Excel'],
   },
   {
     title: 'CORE CONCEPTS',
     code: '06',
-    subtitle: 'Algorithmic & analytical foundations',
+    subtitle: 'Computer science & AI foundations',
     items: ['Data Structures', 'Machine Learning', 'Data Analysis'],
   },
 ];
@@ -134,7 +202,7 @@ export const PROJECTS: ProjectItem[] = [
     name: 'FedMed',
     subtitle:
       'Privacy-Preserving Federated AI Platform for 3D Brain Tumor Segmentation',
-    category: 'Healthcare AI · Federated Learning',
+    category: 'Federated Learning · Healthcare AI',
     description:
       'Contributed to a cross-silo federated learning platform for privacy-preserving healthcare AI focused on 3D brain tumor MRI segmentation.',
     highlights: [
@@ -149,41 +217,41 @@ export const PROJECTS: ProjectItem[] = [
     ],
     image: '/images/project-fedmed.svg',
     imageAlt:
-      'FedMed cross-silo federated learning and TenSEAL homomorphic encryption architecture',
+      'FedMed cross-silo federated learning with TenSEAL homomorphic encryption diagram',
     githubUrl: 'https://github.com/Rakshit212',
   },
   {
     number: '02',
     name: 'RAG-Based AI Teaching Assistant',
-    subtitle: 'Context-Aware Retrieval & Study Companion',
-    category: 'Generative AI · NLP',
+    subtitle: 'Searchable Study Material & Context-Aware QA',
+    category: 'Generative AI · RAG',
     description:
-      'Converts lecture content into searchable study material and generates context-aware answers to student queries.',
-    highlights: [
       'Built an AI teaching assistant that converts lecture content into searchable, interactive study material.',
-      'Applied Retrieval-Augmented Generation to retrieve relevant information and generate context-aware answers.',
+    highlights: [
+      'Applied Retrieval-Augmented Generation to retrieve relevant information from lecture material.',
+      'Generated accurate, context-aware answers to student queries.',
     ],
     technologies: ['Python', 'Retrieval-Augmented Generation (RAG)'],
     image: '/images/project-rag.svg',
     imageAlt:
-      'RAG-Based AI Teaching Assistant pipeline transforming lecture content into contextual answers',
+      'RAG-Based AI Teaching Assistant semantic retrieval and answer pipeline diagram',
     githubUrl: 'https://github.com/Rakshit212',
   },
   {
     number: '03',
     name: 'ML Learning Sandbox',
-    subtitle: 'Interactive Model Training & Evaluation Workbench',
-    category: 'Machine Learning · Data Visualization',
+    subtitle: 'Interactive Model Training & Evaluation Platform',
+    category: 'Machine Learning · Visualization',
     description:
-      'Interactive machine learning platform for dataset uploads, model training and performance visualization.',
-    highlights: [
       'Developed an interactive platform to upload datasets and train machine learning models using multiple Scikit-learn algorithms.',
+    highlights: [
+      'Enabled multi-algorithm model training workflows directly from uploaded datasets.',
       'Visualized evaluation metrics such as accuracy and confusion matrix with Matplotlib and Seaborn to compare model performance.',
     ],
     technologies: ['Python', 'Scikit-learn', 'Matplotlib', 'Seaborn'],
     image: '/images/project-ml-sandbox.svg',
     imageAlt:
-      'ML Learning Sandbox dashboard comparing model accuracy and confusion matrices',
+      'ML Learning Sandbox model comparison and confusion matrix visualization diagram',
     githubUrl: 'https://github.com/Rakshit212',
   },
 ];
@@ -214,43 +282,43 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: 'Data Science',
     issuer: 'CodeWithHarry',
-    domain: 'Python, data workflows & exploratory analysis',
+    domain: 'Python workflows, data processing & analytics',
   },
   {
     title: 'Introduction to Generative AI',
     issuer: 'Simplilearn',
-    domain: 'Generative AI concepts & applications',
+    domain: 'Generative AI concepts & LLM foundations',
   },
   {
     title: 'Programming in Python',
     issuer: 'HackerRank',
-    domain: 'Core Python syntax & problem solving',
+    domain: 'Core Python programming & problem solving',
   },
 ];
 
-export const PROFESSIONAL_INTERESTS: InterestItem[] = [
+export const INTERESTS: InterestItem[] = [
   {
     number: '01',
     title: 'Data Science',
     description:
-      'Exploring structured datasets, cleaning pipelines, and visual storytelling with NumPy, Pandas, Matplotlib, and Power BI.',
+      'Extracting meaningful structure from datasets using NumPy, Pandas, Matplotlib, and Power BI.',
   },
   {
     number: '02',
     title: 'Machine Learning',
     description:
-      'Designing and evaluating predictive workflows using Scikit-learn, feature engineering, and privacy-preserving federated training.',
+      'Training, validating, and comparing predictive models alongside privacy-preserving federated workflows.',
   },
   {
     number: '03',
     title: 'Generative AI',
     description:
-      'Building Retrieval-Augmented Generation pipelines that ground responses in real domain knowledge and lecture material.',
+      'Building Retrieval-Augmented Generation systems that ground AI outputs in domain documents.',
   },
   {
     number: '04',
     title: 'Backend Development',
     description:
-      'Writing modular Python logic, SQL data models, and dependable software architecture that powers intelligent applications.',
+      'Architecting reliable Python logic, SQL data layers, and practical software applications.',
   },
 ];

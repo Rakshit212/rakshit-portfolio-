@@ -1,73 +1,28 @@
-# Rakshit Peshne — Developer Portfolio
+# Rakshit Peshne — Interactive 3D Developer Portfolio
 
-Personal developer portfolio for **Rakshit Peshne** (`Python Developer | AI/ML Enthusiast`), built with React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lucide React.
+Immersive 3D personal portfolio for **Rakshit Peshne** (`Python Developer | AI/ML | Data Science`), built with **React 18**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Motion**, **Three.js**, **React Three Fiber**, **@react-three/drei**, and **Lucide React**.
 
-## Tech Stack
+## Highlights
 
-- **Framework:** React 18 + TypeScript
-- **Build Tool:** Vite 6
-- **Styling:** Tailwind CSS + Kanit Google Font (weights 300–900)
-- **Motion & Interactions:** Framer Motion (character reveal, magnetic buttons, 3D tilt cards, sticky scaling project stack, scroll parallax, spring progress bar, desktop custom cursor, `prefers-reduced-motion` support)
-- **Icons:** Lucide React
-
-## Project Structure
-
-```text
-├── public/
-│   ├── Rakshit_Peshne_Resume.pdf
-│   ├── favicon.svg
-│   └── images/
-│       ├── profile.webp
-│       ├── rakshit-professional.webp
-│       ├── project-fedmed.svg
-│       ├── project-ml-sandbox.svg
-│       └── project-rag.svg
-├── src/
-│   ├── assets/
-│   │   └── grid-pattern.svg
-│   ├── components/
-│   │   ├── About.tsx
-│   │   ├── Certifications.tsx
-│   │   ├── Contact.tsx
-│   │   ├── CustomCursor.tsx
-│   │   ├── Education.tsx
-│   │   ├── FadeIn.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Interests.tsx
-│   │   ├── MotionPrimitives.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── Projects.tsx
-│   │   └── Skills.tsx
-│   ├── data/
-│   │   └── portfolio.ts
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-├── vercel.json
-└── vite.config.ts
-```
+- **Interactive Three.js WebGL Environment**: Floating metallic spheres, abstract torus knot sculpture, translucent glass polyhedra, orbital rings, glowing particle atmosphere, mouse-responsive camera rig, and scroll-controlled 3D motion (lazy-loaded on desktop with lightweight CSS fallback on mobile and `prefers-reduced-motion`).
+- **Evolving Dynamic Palette**: Background gradients and Three.js point lighting smoothly transition across sections (deep midnight purple & electric blue -> midnight blue & violet -> dark graphite & cyan -> deep indigo & electric blue -> dark purple & neon cyan).
+- **Editorial 3D Portrait Stage**: Custom blazer-and-glasses portrait ([rakshit-3d-portrait.webp](public/images/rakshit-3d-portrait.webp)) with mouse-driven 3D tilt, orbiting neon rings, floating glass badges, and volumetric rim glow.
+- **Resume & Verified Credentials**: Downloads your actual resume PDF (`public/Rakshit_Peshne_Resume.pdf`) and showcases verified projects (`FedMed`, `RAG-Based AI Teaching Assistant`, `ML Learning Sandbox`), Education timeline, and Certifications.
 
 ## Local Development
 
-```bash
+```powershell
 npm.cmd install
 npm.cmd run dev
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173`).
-
 ## Production Build
 
-```bash
+```powershell
 npm.cmd run build
 npm.cmd run preview
 ```
 
-## Deploying to Vercel & GitHub
+## Deploying to Vercel
 
-Push updates to `origin/main` (`https://github.com/Rakshit212/rakshit-portfolio-.git`) and import the repository in [vercel.com](https://vercel.com) using the Vite preset (`npm run build`, output directory `dist`).
+Preconfigured via `vercel.json` (`npm run build`, output directory `dist`). Import `Rakshit212/rakshit-portfolio-` at https://vercel.com/new or run `vercel.cmd login` followed by `vercel.cmd --prod`.
